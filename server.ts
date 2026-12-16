@@ -96,17 +96,29 @@ app.post('/api/generate-script', async (req, res) => {
       rawScenes = parsed.scenes || [];
     }
 
-    // Assign DIFFERENT real stock video clips from STOCK_VIDEO_POOL to each scene
+    // Assign contextually matched real stock video clips based on scene script/visualQuery
+    const usedVideoIds = new Set<string>();
     const scenesWithUniqueVideos = rawScenes.map((s: any, index: number) => {
-      const assignedVideo = STOCK_VIDEO_POOL[index % STOCK_VIDEO_POOL.length];
+      const q = (s.visualQuery || s.narration || '').toLowerCase();
+      
+      let matchedVideo = STOCK_VIDEO_POOL.find(v => 
+        !usedVideoIds.has(v.id) && (q.includes(v.category) || q.includes(v.title.toLowerCase().split(' ')[0]))
+      );
+
+      if (!matchedVideo) {
+        matchedVideo = STOCK_VIDEO_POOL.find(v => !usedVideoIds.has(v.id)) || STOCK_VIDEO_POOL[index % STOCK_VIDEO_POOL.length];
+      }
+
+      usedVideoIds.add(matchedVideo.id);
+
       return {
         id: `scene-${Date.now()}-${index}`,
         title: s.title || `Scene ${index + 1}`,
         narration: s.narration || '',
-        visualQuery: s.visualQuery || assignedVideo.title,
+        visualQuery: s.visualQuery || matchedVideo.title,
         visualType: 'video' as const,
-        mediaUrl: assignedVideo.url,
-        thumbnailUrl: assignedVideo.thumbnail,
+        mediaUrl: matchedVideo.url,
+        thumbnailUrl: matchedVideo.thumbnail,
         duration: 5,
         transition: 'fade' as const,
         captionStyle: 'karaoke' as const

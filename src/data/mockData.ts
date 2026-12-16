@@ -155,6 +155,16 @@ export const BACKGROUND_MUSIC = [
 
 export const TEMPLATES: Template[] = [
   {
+    id: 'tpl-hindi-ocean-internet',
+    title: 'समुद्र के नीचे इंटरनेट (Hindi Viral Reel)',
+    category: 'Viral Facts (Hindi)',
+    description: 'समुद्र के नीचे फाइबर ऑप्टिक केबल्स और इंटरनेट के अनसुने रहस्यों पर आधारित वायरल शॉर्ट वीडियो टेम्पलेट।',
+    thumbnailUrl: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=600&auto=format&fit=crop&q=80',
+    aspectRatio: '9:16',
+    defaultPrompt: 'क्या आपको पता है कि आपका इंटरनेट समुद्र के नीचे से भी आता है?',
+    scenesCount: 4
+  },
+  {
     id: 'tpl-youtube-short',
     title: 'Viral YouTube Short / TikTok',
     category: 'Social Media',
@@ -199,20 +209,20 @@ export const TEMPLATES: Template[] = [
 export const INITIAL_PROJECTS: Project[] = [
   {
     id: 'proj-1',
-    title: 'The Future of Generative AI in 2026',
-    aspectRatio: '16:9',
-    voiceId: 'en-US-sarah',
+    title: 'समुद्र के नीचे इंटरनेट (Fiber Optic Cables)',
+    aspectRatio: '9:16',
+    voiceId: 'hi-IN-arjun',
     backgroundMusicId: 'music-uplifting',
     musicVolume: 15,
     status: 'ready',
-    updatedAt: '2 hours ago',
-    thumbnailUrl: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&auto=format&fit=crop&q=80',
+    updatedAt: 'Just now',
+    thumbnailUrl: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=600&auto=format&fit=crop&q=80',
     scenes: [
       {
         id: 'scene-1',
-        title: 'Introduction to AI 2.0',
-        narration: 'Artificial intelligence has transformed from simple chatbots into autonomous agents capable of complex reasoning and real-time creation.',
-        visualQuery: 'Futuristic AI Technology',
+        title: 'Scene 1: Hook',
+        narration: 'क्या आपको पता है कि आपका इंटरनेट समुद्र के नीचे से भी आता है?',
+        visualQuery: 'Digital map internet connection',
         visualType: 'video',
         mediaUrl: 'https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-screens-with-code-31910-large.mp4',
         duration: 5,
@@ -221,25 +231,36 @@ export const INITIAL_PROJECTS: Project[] = [
       },
       {
         id: 'scene-2',
-        title: 'Enterprise Workflow Automation',
-        narration: 'Businesses worldwide are accelerating productivity by automating video production, customer support, and multi-lingual marketing campaigns.',
-        visualQuery: 'Modern Office Workflow',
+        title: 'Scene 2: Fiber Optic Cables',
+        narration: 'जी हाँ! दुनिया के अलग-अलग देशों को जोड़ने के लिए समुद्र के नीचे हजारों किलोमीटर लंबी फाइबर ऑप्टिक केबल्स बिछाई गई हैं।',
+        visualQuery: 'Fiber Optic Cables underwater',
         visualType: 'video',
-        mediaUrl: 'https://assets.mixkit.co/videos/preview/mixkit-team-working-in-a-modern-office-41584-large.mp4',
-        duration: 5,
+        mediaUrl: 'https://assets.mixkit.co/videos/preview/mixkit-server-room-with-blue-lights-42416-large.mp4',
+        duration: 6,
         transition: 'slide',
         captionStyle: 'karaoke'
       },
       {
         id: 'scene-3',
-        title: 'Join the Creative Revolution',
-        narration: 'Get started with RAJAN AI today and bring your most ambitious ideas to life with just a single text prompt.',
-        visualQuery: 'Glowing Neon Abstract',
+        title: 'Scene 3: Video Call Data',
+        narration: 'इन केबलों के अंदर रोशनी के जरिए डेटा एक जगह से दूसरी जगह पहुँचता है। यानी जब आप दूसरे देश में किसी को वीडियो कॉल करते हैं...',
+        visualQuery: 'Video call connection global',
+        visualType: 'video',
+        mediaUrl: 'https://assets.mixkit.co/videos/preview/mixkit-team-working-in-a-modern-office-41584-large.mp4',
+        duration: 6,
+        transition: 'zoom',
+        captionStyle: 'pop'
+      },
+      {
+        id: 'scene-4',
+        title: 'Scene 4: Outro',
+        narration: 'हैरान करने वाली बात है ना? ऐसे ही अमेजिंग टेक्नोलॉजी फैक्ट्स के लिए RAJAN AI को Subscribe करें!',
+        visualQuery: 'Glowing sparks tech facts',
         visualType: 'video',
         mediaUrl: 'https://assets.mixkit.co/videos/preview/mixkit-purple-and-blue-neon-lights-background-41656-large.mp4',
         duration: 5,
         transition: 'fade',
-        captionStyle: 'pop'
+        captionStyle: 'standard'
       }
     ]
   }
