@@ -49,17 +49,32 @@ export const Studio: React.FC<StudioProps> = ({ project, onUpdateProject, onExpo
   }, [isPlaying, totalDuration]);
 
   const handlePlayVoiceover = (text: string) => {
-    if (!('speechSynthesis' in window)) return;
+    if (!('speechSynthesis' in window)) {
+      alert('Text-to-speech is not supported on your browser.');
+      return;
+    }
     window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    const voices = window.speechSynthesis.getVoices();
-    const isHindi = project.voiceId.includes('hi-IN') || /[\u0900-\u097F]/.test(text);
-    const selectedVoiceObj = voices.find(v => isHindi ? (v.lang.startsWith('hi') || v.name.includes('Hindi')) : (v.lang.startsWith('en')));
-    if (selectedVoiceObj) utterance.voice = selectedVoiceObj;
-    utterance.lang = isHindi ? 'hi-IN' : 'en-US';
-    utterance.rate = 1.0;
-    utterance.pitch = 1.0;
-    window.speechSynthesis.speak(utterance);
+
+    const playUtterance = () => {
+      const utterance = new SpeechSynthesisUtterance(text);
+      const voices = window.speechSynthesis.getVoices();
+      const isHindi = project.voiceId.includes('hi-IN') || /[\u0900-\u097F]/.test(text);
+      const selectedVoiceObj = voices.find(v => isHindi ? (v.lang.includes('hi') || v.name.toLowerCase().includes('hindi')) : v.lang.startsWith('en'));
+      if (selectedVoiceObj) utterance.voice = selectedVoiceObj;
+      utterance.lang = isHindi ? 'hi-IN' : 'en-US';
+      utterance.rate = 0.95; // Natural human reader pace
+      utterance.pitch = 1.0;
+      utterance.volume = 1.0; // Full volume
+      window.speechSynthesis.speak(utterance);
+    };
+
+    if (window.speechSynthesis.getVoices().length === 0) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        playUtterance();
+      };
+    } else {
+      playUtterance();
+    }
   };
 
   const handleUpdateScene = (sceneId: string, updates: Partial<Scene>) => {
@@ -352,15 +367,24 @@ export const Studio: React.FC<StudioProps> = ({ project, onUpdateProject, onExpo
             <div className={`relative w-full rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 shadow-inner flex items-center justify-center ${
               project.aspectRatio === '9:16' ? 'aspect-[9/16] max-h-[420px]' : project.aspectRatio === '1:1' ? 'aspect-square max-h-[380px]' : 'aspect-video'
             }`}>
-              <video
-                key={currentPlayingScene.mediaUrl}
-                src={currentPlayingScene.mediaUrl}
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="w-full h-full object-cover opacity-90 transition-all duration-700"
-              />
+              <div className="absolute inset-0 bg-slate-900">
+                {currentPlayingScene.thumbnailUrl && (
+                  <img
+                    src={currentPlayingScene.thumbnailUrl}
+                    alt="Background Poster"
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                )}
+                <video
+                  key={currentPlayingScene.mediaUrl}
+                  src={currentPlayingScene.mediaUrl}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  className="absolute inset-0 w-full h-full object-cover opacity-95 transition-all duration-700"
+                />
+              </div>
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-slate-950/20"></div>
 
               {/* Animated Caption / Subtitle Overlay */}
