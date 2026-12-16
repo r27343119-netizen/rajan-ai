@@ -52,10 +52,11 @@ export const Studio: React.FC<StudioProps> = ({ project, onUpdateProject, onExpo
     if (!('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
-    // Try to match voice if available
     const voices = window.speechSynthesis.getVoices();
-    const selectedVoiceObj = voices.find(v => v.name.includes('English') || v.lang.startsWith('en'));
+    const isHindi = project.voiceId.includes('hi-IN') || /[\u0900-\u097F]/.test(text);
+    const selectedVoiceObj = voices.find(v => isHindi ? (v.lang.startsWith('hi') || v.name.includes('Hindi')) : (v.lang.startsWith('en')));
     if (selectedVoiceObj) utterance.voice = selectedVoiceObj;
+    utterance.lang = isHindi ? 'hi-IN' : 'en-US';
     utterance.rate = 1.0;
     utterance.pitch = 1.0;
     window.speechSynthesis.speak(utterance);
@@ -351,16 +352,20 @@ export const Studio: React.FC<StudioProps> = ({ project, onUpdateProject, onExpo
             <div className={`relative w-full rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 shadow-inner flex items-center justify-center ${
               project.aspectRatio === '9:16' ? 'aspect-[9/16] max-h-[420px]' : project.aspectRatio === '1:1' ? 'aspect-square max-h-[380px]' : 'aspect-video'
             }`}>
-              <img
+              <video
+                key={currentPlayingScene.mediaUrl}
                 src={currentPlayingScene.mediaUrl}
-                alt="Scene visual"
+                autoPlay
+                loop
+                muted
+                playsInline
                 className="w-full h-full object-cover opacity-90 transition-all duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-slate-950/20"></div>
 
               {/* Animated Caption / Subtitle Overlay */}
               <div className="absolute bottom-6 left-4 right-4 text-center px-4">
-                <span className="inline-block bg-slate-950/80 backdrop-blur-md text-white font-bold text-sm sm:text-base px-4 py-2 rounded-xl border border-white/10 shadow-lg tracking-wide animate-fade-in">
+                <span className="inline-block bg-slate-950/85 backdrop-blur-md text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl border border-white/10 shadow-lg tracking-wide animate-fade-in line-clamp-2">
                   {currentPlayingScene.narration}
                 </span>
               </div>
