@@ -1,0 +1,6 @@
+{
+  "name": "RAJAN AI",
+  "description": "Fliki-style AI Video & Voiceover Creator Studio powered by Gemini",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
