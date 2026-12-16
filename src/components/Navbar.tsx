@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, Video, Mic, LayoutTemplate, BarChart3, CreditCard, Bell, User, Film } from 'lucide-react';
+import { Sparkles, Video, Mic, LayoutTemplate, BarChart3, CreditCard, Bell, User, Film, Download } from 'lucide-react';
 
 interface NavbarProps {
   activeTab: string;
@@ -110,6 +110,23 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, credits
           >
             <Sparkles className="w-4 h-4" />
             <span>Create Video</span>
+          </button>
+
+          <button
+            onClick={() => {
+              const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({ app: "RAJAN AI", version: "2.5", owner: "Personal Use Only", exportedAt: new Date().toISOString() }, null, 2));
+              const downloadAnchor = document.createElement('a');
+              downloadAnchor.setAttribute("href", dataStr);
+              downloadAnchor.setAttribute("download", "rajan-ai-personal-backup.json");
+              document.body.appendChild(downloadAnchor);
+              downloadAnchor.click();
+              downloadAnchor.remove();
+            }}
+            className="hidden sm:flex items-center space-x-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-medium px-3.5 py-2 rounded-xl text-sm transition-all"
+            title="Download App / Project Backup for Personal Use"
+          >
+            <Download className="w-4 h-4 text-violet-400" />
+            <span>Download App</span>
           </button>
 
           <div className="flex items-center space-x-2 pl-2 border-l border-slate-800">
